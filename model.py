@@ -126,7 +126,7 @@ def build_sinusoidal_positional_encoding(max_len, d_model):
     # TODO: build the (max_len, d_model) sinusoidal positional encoding matrix
     pe = torch.zeros(max_len, d_model)
     position = torch.arange(0, max_len).unsqueeze(1)
-    div_term = torch.exp(torch.arange(0, d_model, 2) * (-torch.log(torch.tensor(10000.0)) / d_model))
+    div_term = torch.exp(torch.arange(0, d_model, 2) * (-torch.log(torch.tensor(10000)) / d_model))
     
     pe[:, 0::2] = torch.sin(position * div_term)
     pe[:, 1::2] = torch.cos(position * div_term)
